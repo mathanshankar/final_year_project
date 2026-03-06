@@ -1,0 +1,137 @@
+# Live Image Morse Project
+
+## Overview
+
+This project runs a local web application that processes live image input and supports real-time communication. It can be executed using standard Flask or Flask-SocketIO (recommended).
+
+---
+
+## Prerequisites
+
+* Python **3.9 or 3.10**
+* `pip` package manager
+* A working webcam (for live image capture)
+* Browser (Chrome / Firefox recommended)
+
+---
+
+## Installation
+
+1. Clone or download the project.
+2. Navigate to the project directory.
+3. Install required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Intel MacBook Pro (2020, i5) Setup
+
+Yes — this project can run on an Intel MacBook Pro (2020, i5) using CPU inference.
+
+1. Create and activate a virtual environment:
+
+```bash
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip setuptools wheel
+```
+
+2. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+3. Download YOLOv8n model (if not already present):
+
+```bash
+mkdir -p models
+python -c "from ultralytics import YOLO; YOLO('yolov8n.pt')"
+mv -f yolov8n.pt models/yolov8n.pt
+```
+
+4. Run the app:
+
+```bash
+python app.py
+```
+
+> Note: GitHub cannot run this webcam Flask app directly; run it locally on your Mac.
+
+---
+
+## Running the Project
+
+From the project root directory, run:
+
+```bash
+cd live_image_morse
+python app.py
+```
+
+### Using SocketIO (Recommended)
+
+If the project uses **Flask-SocketIO**, the same command applies:
+
+```bash
+python app.py
+```
+
+---
+
+## Choosing Webcam vs Uploaded Video
+
+After opening `http://localhost:5000/`:
+
+1. Select **Live Webcam** or **Upload Video** from *Input Source*.
+2. If using upload mode, choose a local video file (`.mp4`, `.mov`, `.avi`, `.mkv`).
+3. Click **Apply Source** to start detection from that source.
+4. Use *Caption Mode* to switch between text caption and Morse caption.
+
+---
+
+## Accessing the Application
+
+After starting the server, open your browser and visit:
+
+```
+http://localhost:5000/
+```
+
+---
+
+## Notes
+
+* Ensure camera permissions are enabled in your browser.
+* If the port is already in use, stop the conflicting service or change the port in `app.py`.
+* For development, use a virtual environment to avoid dependency conflicts.
+
+---
+
+## Troubleshooting
+
+* **Module not found**: Re-run `pip install -r requirements.txt`
+* **Camera not detected**: Check OS and browser permissions
+* **Server not starting**: Verify Python version and installed packages
+* **Audio packages fail on macOS**: `playsound`/`pyttsx3` are optional for this project and can be skipped
+---
+
+## Project Structure (Example)
+
+```
+live_image_morse/
+├── app.py
+├── requirements.txt
+├── templates/
+├── static/
+└── README.md
+```
+
+---
+
+## License
+
+This project is for educational and learning purposes.

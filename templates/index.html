@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Image Recognition & Morse Code</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script defer src="/static/js/script.js"></script>
+</head>
+
+<body>
+    <h1>Live Object Detection & Morse Code</h1>
+
+    <div class="control-box">
+        <div class="source-row">
+            <label for="source-mode"><strong>Input Source:</strong></label>
+            <select id="source-mode">
+                <option value="webcam">Live Webcam</option>
+                <option value="upload">Upload Video</option>
+            </select>
+            <input type="file" id="video-file" accept="video/mp4,video/quicktime,video/x-msvideo,video/x-matroska" disabled>
+            <button id="apply-source">Apply Source</button>
+        </div>
+
+        <div class="caption-switcher">
+            <label for="caption-mode"><strong>Caption Mode:</strong></label>
+            <select id="caption-mode">
+                <option value="text">Text</option>
+                <option value="morse">Morse Code</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="video-container"></div>
+        <img id="video-feed" src="/video_feed" alt="Live Feed">
+    </div>
+
+    <div class="caption-box">
+        <p>
+            <strong id="caption-label">Detected Object:</strong>
+            <span id="caption-output">Loading...</span>
+        </p>
+        <p id="status-text"></p>
+    </div>
+    
+</body>
+</html>
